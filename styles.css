@@ -1,0 +1,204 @@
+@font-face{font-family:Lato;src:url(assets/fonts/lato-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(assets/fonts/lato-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url(assets/fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url(assets/fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  color-scheme:light;
+  --ink:#221d17;
+  --muted:#62594e;
+  --accent:#785121;
+  --accent-dark:#5d3c14;
+  --line:#e1d6c6;
+  --paper:#fff;
+  --warm:#faf6ee;
+  --bg:#f5f2eb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans Arabic",Lato,Arial,sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(19px,3vw,26px)}
+h2{font-size:22px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:47px;padding:6px 15px;background:white;border:1px solid #bfae96;border-radius:9px;cursor:pointer;font-weight:700}
+button:hover:not(:disabled){background:#f6eddf;border-color:#906939}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button.primary:hover:not(:disabled){background:var(--accent-dark)}
+:focus-visible{outline:3px solid #9c692c;outline-offset:3px}
+label{display:grid;gap:4px;min-width:0;font-weight:700}
+small{font-size:13px;font-weight:400;color:var(--muted)}
+input:not([type="checkbox"],[type="radio"]),select,textarea{width:100%;min-height:46px;padding:6px 10px;background:white;border:1px solid #bdaf9b;border-radius:8px;font-weight:400}
+input[type=number],input[type=date]{direction:ltr;text-align:right}
+textarea{resize:vertical}
+input[type=checkbox],input[type=radio]{width:21px;height:21px;margin:0;accent-color:var(--accent);flex:none}
+.check{display:flex;align-items:center;gap:10px}
+.error{color:#9a2727}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{width:min(100%,460px);display:grid;gap:15px}
+.login-card img{width:114px;height:114px;object-fit:contain;margin:auto}
+.login-card h1{text-align:center;margin-bottom:6px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:20px;min-width:0}
+.masthead{background:#fff;border-bottom:1px solid var(--line)}
+.masthead-inner,.workspace,.output-inner{width:min(100%,1480px);margin:auto;padding-inline:24px}
+.masthead-inner,.studio-brand,.section-header,.actions{display:flex;align-items:center;gap:10px}
+.masthead-inner,.section-header{justify-content:space-between}
+.masthead-inner{min-height:78px}
+.studio-brand img{width:52px;height:54px;object-fit:contain}
+.actions{flex-wrap:wrap}
+.workspace{padding-block:22px 112px;display:grid;grid-template-columns:minmax(380px, .9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.editor{display:grid;gap:16px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.branch-picker{display:grid;grid-template-columns:1fr 1fr;border:0;margin:0;padding:0;gap:10px;min-width:0}
+.branch-picker legend{font-size:22px;font-weight:700;padding:0;margin-bottom:9px}
+.branch-picker label{position:relative}
+.branch-picker input{position:absolute;top:50%;inset-inline-start:12px;transform:translateY(-50%)}
+.branch-picker span{min-height:55px;display:flex;align-items:center;border:1px solid #bdaf9b;border-radius:9px;padding:6px 39px 6px 6px;font-size:18px}
+.branch-picker input:checked+span{background:#f8efe0;border:2px solid var(--accent);padding-inline-start:38px}
+.branch-picker input:focus-visible+span{outline:3px solid #9c692c;outline-offset:2px}
+.branch-details{color:var(--muted);font-size:14px;margin:9px 0 15px}
+#items{display:grid;gap:12px;margin-top:13px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:#fdfbf7}
+.item-head,.item-amount,.total-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item-index{color:var(--accent-dark)}
+.item-tools{display:flex;flex-wrap:wrap;gap:4px}
+.item-tools button{font-size:14px;min-width:36px;min-height:38px;padding:2px 8px}
+.item-amount{color:var(--muted);font-size:15px}
+.item-amount bdi{font-weight:700;color:var(--ink)}
+.total-line{padding-block:5px}
+.final-total{background:#f4e9d7;padding:9px 12px;border-radius:8px;font-weight:700;margin-top:5px}
+.advanced summary{cursor:pointer;font-weight:700}
+.advanced[open]>:not(summary){margin-top:14px}
+.preview{position:sticky;top:14px;padding:14px;background:#eae3d8;scroll-margin-top:12px;max-height:calc(100dvh - 115px);overflow:auto}
+.preview > .section-header h2{font-size:19px}
+#pageCount{font-size:14px;color:var(--muted)}
+#previewPages{display:grid;gap:12px;margin-top:12px;direction:ltr}
+.preview-slot{position:relative;margin:0 auto;overflow:hidden;background:white;box-shadow:0 2px 7px #392b1920}
+.preview-slot .pdf-page{position:absolute;top:0;left:0;transform-origin:top left}
+.output-bar{position:fixed;z-index:2;inset:auto 0 0;background:white;border-top:1px solid var(--line);box-shadow:0 -5px 20px #32231412;padding-bottom:env(safe-area-inset-bottom)}
+.output-inner{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:9px}
+.output-total{display:grid;gap:0;line-height:1.5}
+.output-total span{color:var(--muted);font-size:14px}
+.output-total strong{font-size:21px}
+#toast{position:fixed;z-index:4;bottom:92px;inset-inline:16px;width:fit-content;max-width:calc(100% - 32px);margin:auto;border-radius:9px;background:#322516;color:white;padding:10px 18px;box-shadow:0 5px 20px #32231422}
+dialog{width:min(620px,calc(100% - 24px));max-height:80dvh;padding:18px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+dialog::backdrop{background:#221a10a0}
+dialog>.actions{margin-block:10px}
+.record{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.record time{display:block;color:var(--muted);font-size:14px}
+#renderDeck{position:absolute;z-index:-1;top:0;left:0;width:210mm;pointer-events:none}
+#printRoot{display:none}
+
+@media(max-width:900px){
+  .workspace{grid-template-columns:minmax(0,1fr);padding-inline:14px}
+  .preview{position:relative;top:auto;max-height:none}
+}
+@media(max-width:540px){
+  .masthead-inner,.output-inner{padding-inline:10px}
+  .studio-brand{gap:5px}
+  .studio-brand img{width:36px;height:43px}
+  .masthead-actions{gap:4px}
+  .masthead-actions button{min-height:43px;padding-inline:7px;font-size:13px}
+  .workspace{padding:12px 10px 142px;gap:13px}
+  .card{padding:12px}
+  .branch-picker span{font-size:16px}
+  h2,.branch-picker legend{font-size:19px}
+  .section-header button{font-size:15px}
+  .output-inner{display:grid;gap:6px}
+  .output-total{display:flex;justify-content:space-between;align-items:center}
+  .output-inner .actions{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px}
+  .output-inner button{padding-inline:7px;font-size:16px}
+  #toast{bottom:128px}
+}
+@media(max-width:340px){
+  .fields:not(.item-numbers){grid-template-columns:1fr}
+  .item-head{flex-wrap:wrap}
+  .masthead-inner{flex-wrap:wrap;padding-block:5px}
+}
+
+/* A4 document, measured at the reference page dimensions. */
+.pdf-page{
+  width:210mm;height:297mm;overflow:hidden;
+  padding:33.4pt 39.1pt 29.8pt;
+  background:#fff;color:#171717;font:8.3pt/1.35 Lato,"Noto Sans Arabic",Arial,sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact
+}
+.pdf-sheet{min-height:100%;background:#fefdf9}
+.pdf-content{display:flow-root}
+.pdf-header{
+  min-height:115pt;display:grid;grid-template-columns:minmax(0,1fr) 108pt;
+  border-bottom:1px solid #a88b60;gap:10pt;align-items:start
+}
+.pdf-title-area{padding-top:5.8pt}
+.pdf-eyebrow,.pdf-footer-name{font-size:6.6pt;letter-spacing:.21em;font-weight:700;color:#957953}
+.pdf-heading{font:400 34pt/1 "EB Garamond","Noto Sans Arabic",serif;margin:2.3pt 0 9.1pt}
+.pdf-subtitle{display:flex;align-items:center;gap:8.5pt;color:#3c3a35;font-size:9pt;letter-spacing:.022em;overflow-wrap:anywhere}
+.pdf-subtitle::before{content:"";width:37pt;flex:none;border-top:1px solid #a88b60}
+.pdf-date,.pdf-recipient{display:flex;align-items:baseline;gap:8pt;margin-top:8.3pt;font-size:7.6pt;overflow-wrap:anywhere}
+.pdf-recipient{margin:2pt 0 7pt}
+.pdf-date span,.pdf-recipient span{font-size:6.8pt;letter-spacing:.12em;color:#8a8176;font-weight:700;flex:none}
+.pdf-logo{height:104.5pt;max-width:108pt;object-fit:contain;justify-self:end;margin-top:1.4pt}
+.pdf-company{
+  min-height:64pt;display:grid;grid-template-columns:38% 34% 28%;
+  padding:8pt 0 10pt;border-bottom:1px solid #e9e5de;font-size:7.5pt;line-height:1.47
+}
+.pdf-meta-label{color:#957953;letter-spacing:.13em;font-size:6.4pt;font-weight:700;margin-bottom:3.4pt}
+.pdf-meta-value{display:block;width:fit-content;max-width:100%}
+.pdf-compact{border-bottom:1px solid #a88b60;padding:8pt 0;display:flex;align-items:center;justify-content:space-between;gap:10pt}
+.pdf-intro{padding:7pt 0;border-bottom:1px solid #e9e5de;white-space:pre-wrap;overflow-wrap:anywhere}
+.pdf-schedule{min-height:25.5pt;display:flex;align-items:center;justify-content:space-between;gap:7pt;padding-top:5pt;font-size:7.6pt;font-weight:700;letter-spacing:.08em}
+.pdf-number{color:#a88b60;font-weight:700;margin-inline-end:8pt}
+.pdf-fabric{color:#59534c;text-align:end;font-size:6.9pt;font-weight:400;letter-spacing:0;overflow-wrap:anywhere}
+.pdf-table{width:100%;table-layout:fixed;border-collapse:collapse;border-top:1.1pt solid #a88b60}
+.pdf-table col:nth-child(1){width:48%}
+.pdf-table col:nth-child(2){width:14%}
+.pdf-table col:nth-child(3){width:17%}
+.pdf-table col:nth-child(4){width:21%}
+.pdf-table th{height:23.5pt;background:#f5f2ea;color:#665745;text-align:end;font-size:6.9pt;font-weight:700;letter-spacing:.086em}
+.pdf-table th:first-child{text-align:start;padding-inline-start:8.4pt}
+.pdf-table td,.pdf-table th{border-bottom:1px solid #e4ded6;padding-inline:6.7pt}
+.pdf-table td{height:28.05pt;padding-block:2.3pt}
+.pdf-table tbody tr:nth-child(even){background:#f9f7f3}
+.pdf-item{display:flex;gap:8pt;align-items:center}
+.pdf-item-num{font-size:7pt;color:#aa9983;width:20pt;flex:none;text-align:start}
+.pdf-item-text{flex:1;min-width:0;text-align:end;overflow-wrap:anywhere}
+.pdf-page[dir="ltr"] .pdf-item-text > *{text-align:right}
+.pdf-item-name{font:700 9.2pt/1.35 "Noto Sans Arabic",Lato,Arial,sans-serif}
+.pdf-item-detail{font-size:7pt;line-height:1.33;color:#817b73;margin-top:1.6pt;white-space:pre-wrap}
+.pdf-figure{text-align:end;white-space:nowrap}
+.pdf-figure bdi{white-space:nowrap}
+.pdf-figure:last-child{font-weight:700}
+.pdf-unit{color:#817b73;font-size:6.5pt;font-weight:400}
+.pdf-summary{width:41.6%;margin:8pt 0 9.5pt;margin-inline-start:auto}
+.pdf-summary-row{display:flex;align-items:center;justify-content:space-between;gap:4pt;min-height:18.3pt;border-bottom:1px solid #e8e1d7;padding:2pt 4.6pt;color:#5d5852;font-size:8.2pt}
+.pdf-summary-value{white-space:nowrap;color:#171717}
+.pdf-grand{color:#171717;background:#f5f2ea;min-height:29pt;border:0;font-weight:700}
+.pdf-grand .pdf-summary-value{color:#8f6d3c;font-size:13.4pt}
+.pdf-lower{border-top:1px solid #dac9b0;overflow-wrap:anywhere}
+.pdf-lower-head{display:flex;align-items:center;justify-content:space-between;gap:8pt;padding-block:6.3pt}
+.pdf-lower-title{font:400 15pt/1.25 "EB Garamond","Noto Sans Arabic",serif}
+.pdf-lower-tag{font-size:6.6pt;font-weight:700;color:#957953;text-align:end}
+.pdf-previous-text{margin:0;white-space:pre-wrap;padding:2pt 0 8pt;color:#48423e;font-size:7.4pt}
+.pdf-term{display:grid;grid-template-columns:28.4pt 1fr;gap:0;border-bottom:1px solid #e9e5de;padding-block:4.7pt;font-size:7.6pt}
+.pdf-term:last-child{border-bottom:0}
+.pdf-term span:first-child{color:#957953;font-size:7pt;font-weight:700}
+.pdf-footer{
+  display:flex;align-items:baseline;justify-content:space-between;gap:7pt;
+  border-top:1px solid #aa8f6b;margin-top:24pt;padding-top:4.5pt;color:#746f66;font-size:6.4pt
+}
+.pdf-page.ronaq .pdf-footer{margin-top:10.5pt}
+.pdf-footer-right{display:flex;gap:7pt;align-items:baseline}
+.pdf-page[dir="rtl"] .pdf-heading{font:400 26pt/1.35 "Noto Sans Arabic",Arial,sans-serif}
+.pdf-page[dir="rtl"] .pdf-lower-title{font:700 12pt/1.45 "Noto Sans Arabic",Arial,sans-serif}
+.pdf-page[dir="rtl"] :is(.pdf-meta-label,.pdf-schedule,.pdf-table th,.pdf-date span,.pdf-recipient span){letter-spacing:0}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{width:210mm;margin:0!important;padding:0!important;background:white!important}
+  body>:not(#printRoot):not(#renderDeck){display:none!important}
+  #renderDeck{visibility:hidden}
+  #printRoot{display:block}
+  .pdf-page{break-after:page}
+  .pdf-page:last-child{break-after:auto}
+}
+#renderDeck .pdf-page{position:absolute;top:0;left:0}
